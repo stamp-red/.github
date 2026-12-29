@@ -2,7 +2,7 @@
 
 [STAMP](https://github.com/stamp-red) · [MAPP](https://github.com/stamp-red/MAPP) · [Mathematical foundations](https://github.com/stamp-red/MAPP/tree/main/research)
 
-The same moth appears in three different kinds of light. It lights the hands on the profile, falls into shadow against the eclipse, then rises through the dust of an open book. STAMP and MAPP share five hand-drawn capitals. The RESEARCH lettering extends that alphabet beneath the book. The six smaller illustrations are interpretations of the questions in the papers.
+The same moth appears in three different kinds of light. It lights the hands on the profile, falls into shadow against the eclipse, then rises through the dust of an open book. The lettering is drawn from five individual capitals. The six smaller illustrations are interpretations of the questions in the papers.
 
 ## Sources
 
