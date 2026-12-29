@@ -2,6 +2,8 @@
 <a href="https://github.com/stamp-red/.github" title="About STAMP"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./stamp-still.webp"><img src="./stamp.webp" width="100%" align="top" alt="STAMP — A pale moth flies between two reaching hands. Open the STAMP repository."></picture></a>
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="./glide-still.svg"><img src="./glide.svg" width="100%" height="4" alt="" align="right"></picture>
 <a href="https://github.com/stamp-red/MAPP" title="Open MAPP"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/mapp-still.webp?v=e7ed976e21"><img src="https://raw.githubusercontent.com/stamp-red/MAPP/main/mapp.webp?v=d2587413a9" width="100%" align="top" alt="MAPP — A flock passes across an eclipse. Open the MAPP repository."></picture></a>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./glide-still.svg"><img src="./glide.svg" width="100%" height="4" alt="" align="right"></picture>
+<a href="https://github.com/stamp-red/MAPP/tree/main/research" title="Explore the papers and proof audits"><picture><source media="(max-width: 719px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile-still.webp?v=95d6d1acd8"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-still.webp?v=e647677b8a"><source media="(max-width: 719px)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile.webp?v=ad90d8695b"><img src="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations.webp?v=64b4e66446" width="100%" align="top" alt="Research — A moth rises from an open book. Open the collection."></picture></a>
 </p>
 
 **[STAMP](https://github.com/stamp-red/.github) · Security Testing & Analysis by Mani and PingPlus**
@@ -13,10 +15,6 @@ We’re a two-person ethical hacking group building [MAPP](https://github.com/st
 Suppose two security reports each list nine findings. How many of the original nine are still there? If the reports lost the links between records, even an unchanged total can hide a different set of problems.
 
 We start with questions like this. We work out what the records can tell us, look for examples that break an assumption, and turn those examples into checks a red team and a blue team can repeat. We use synthetic examples for research and only test systems we have permission to assess.
-
-<p>
-<a href="https://github.com/stamp-red/MAPP/tree/main/research" title="Explore the papers and proof audits"><picture><source media="(max-width: 719px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile-still.webp?v=d6b47953b3"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-still.webp?v=0d4722ffd4"><source media="(max-width: 719px)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile.webp?v=747d87c041"><img src="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations.webp?v=987a5a0531" width="100%" align="top" alt="Research — A moth rises from a book between six paper titles. Open the collection."></picture></a>
-</p>
 
 ### [Mathematical foundations](https://github.com/stamp-red/MAPP/tree/main/research)
 
