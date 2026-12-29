@@ -15,14 +15,14 @@ Suppose two security reports each list nine findings. How many of the original n
 We start with questions like this. We work out what the records can tell us, look for examples that break an assumption, and turn those examples into checks a red team and a blue team can repeat. We use synthetic examples for research and only test systems we have permission to assess.
 
 <p>
-<a href="https://github.com/stamp-red/MAPP/tree/main/research" title="Explore the papers and proof audits"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-still.webp?v=54704047ef"><img src="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations.webp?v=93c116e4f4" width="100%" align="top" alt="Mathematical foundations — A moth rises from an open book. Open the collection."></picture></a>
+<a href="https://github.com/stamp-red/MAPP/tree/main/research" title="Explore the papers and proof audits"><picture><source media="(max-width: 719px) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile-still.webp?v=d6b47953b3"><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-still.webp?v=0d4722ffd4"><source media="(max-width: 719px)" srcset="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations-mobile.webp?v=747d87c041"><img src="https://raw.githubusercontent.com/stamp-red/MAPP/main/research/art/foundations.webp?v=987a5a0531" width="100%" align="top" alt="Research — A moth rises from a book between six paper titles. Open the collection."></picture></a>
 </p>
 
 ### [Mathematical foundations](https://github.com/stamp-red/MAPP/tree/main/research)
 
 Six papers explore what survives when a tool forgets part of the history. Each paper comes with a proof audit. The index pairs all **373 results** with their review notes.
 
-[Log retention](https://github.com/stamp-red/MAPP/blob/main/research/index/I.md) · [Text comparison](https://github.com/stamp-red/MAPP/blob/main/research/index/II.md) · [Link expiry](https://github.com/stamp-red/MAPP/blob/main/research/index/III.md) · [Site permissions](https://github.com/stamp-red/MAPP/blob/main/research/index/IV.md) · [Report changes](https://github.com/stamp-red/MAPP/blob/main/research/index/V.md) · [Project isolation](https://github.com/stamp-red/MAPP/blob/main/research/index/VI.md)
+[Log retention](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-I-Log-Retention.pdf) · [Text comparison](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-II-Text-Comparison.pdf) · [Link expiry](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-III-Link-Expiry.pdf) · [Site permissions](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-IV-Site-Permissions.pdf) · [Report changes](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-V-Report-Changes.pdf) · [Project isolation](https://github.com/stamp-red/MAPP/blob/main/research/Papers/STAMP-VI-Project-Isolation.pdf)
 
 ### Who we are
 
