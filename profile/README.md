@@ -30,6 +30,6 @@ Six papers explore what survives when a tool forgets part of the history. Each p
 
 I study computer science and mathematics at the University of Lethbridge. Competitive programming got me into the habit of looking for the smallest example that breaks an idea. At STAMP, I want to make those examples useful to someone reading a real security report.
 
-**PingPlus**
+**[Niklas (PingPlus)](https://github.com/niklasxi)**
 
-pingplus write your section here :)
+I study computer science at LMU Munich, with a particular interest in C++, systems programming and cybersecurity. I like understanding how software works beneath the abstractions we take for granted. At STAMP, I want to turn our mathematical research into open-source tools that are fast, transparent and trustworthy.
