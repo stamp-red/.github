@@ -4,7 +4,9 @@
 
 The [organization profile](https://github.com/stamp-red) opens with a barn owl and drifting feathers. The eclipse film and the moving strip of company logos come from the [STAMP website](https://stamp-red.github.io/#philosophy). Each company appears in the [exposure reports](./EXPOSURES.md), with a link to the disclosure or reporting.
 
-The [MAPP logo](https://github.com/stamp-red/MAPP/blob/main/.github/art/mapp-avatar.png) combines a folded map, a skull-shaped island and terminal lettering. Its hexadecimal labels spell MAPP, HTTP, DIFF and OFFLINE. We used OpenAI ImageGen for the artwork and custom animation code for the moving light, cursor and route. The profile uses Latin Modern and [Unscii Thin](https://viznut.fi/unscii/). Still images replace the animations when reduced motion is enabled.
+The [MAPP project banner](./profile/hub/mapp.webp) and the [MAPP README](https://github.com/stamp-red/MAPP) show a silver luna moth beneath an eclipse. The rings on its wings echo the corona. We created the illustration with OpenAI ImageGen and wrote the animation for the orbiting lights and drifting dust.
+
+The [square MAPP avatar](https://github.com/stamp-red/MAPP/blob/main/.github/art/mapp-avatar.png) retains the folded map, skull-shaped island and terminal lettering. Its hexadecimal labels spell MAPP, HTTP, DIFF and OFFLINE. The profile uses Latin Modern and [Unscii Thin](https://viznut.fi/unscii/). Still images replace the animations when reduced motion is enabled.
 
 The same moth appears in three different kinds of light in the original films. It lights the hands on the [team page](./README.md), falls into shadow against the eclipse in MAPP, then rises through the dust of an open book in the research collection.
 
