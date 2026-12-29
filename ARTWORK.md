@@ -2,7 +2,9 @@
 
 [STAMP](https://github.com/stamp-red) · [MAPP](https://github.com/stamp-red/MAPP) · [Mathematical foundations](https://github.com/stamp-red/MAPP/tree/main/research)
 
-The [organization profile](https://github.com/stamp-red) pairs a barn owl with a project volume bearing an eclipse. Loose feathers drift away from the owl’s wing as the project volume turns in the light. On MAPP, pages turn under a ring of orbiting dust. The [desktop](./profile/hub/stamp.webp) and [phone](./profile/hub/stamp-phone.webp) stills appear when you prefer reduced motion. We used OpenAI ImageGen for the composition, informed by the artwork on the [STAMP website](https://stamp-red.github.io/). The compact layout uses Latin Modern and [Unscii Thin](https://viznut.fi/unscii/).
+The [organization profile](https://github.com/stamp-red) opens with a barn owl and drifting feathers. The eclipse film and the moving strip of company logos come from the [STAMP website](https://stamp-red.github.io/#philosophy). Each company appears in the [exposure reports](./EXPOSURES.md), with a link to the disclosure or reporting.
+
+The [MAPP logo](https://github.com/stamp-red/MAPP/blob/main/.github/art/mapp-avatar.png) combines a folded map, a skull-shaped island and terminal lettering. Its hexadecimal labels spell MAPP, HTTP, DIFF and OFFLINE. We used OpenAI ImageGen for the artwork and custom animation code for the moving light, cursor and route. The profile uses Latin Modern and [Unscii Thin](https://viznut.fi/unscii/). Still images replace the animations when reduced motion is enabled.
 
 The same moth appears in three different kinds of light in the original films. It lights the hands on the [team page](./README.md), falls into shadow against the eclipse in MAPP, then rises through the dust of an open book in the research collection.
 
