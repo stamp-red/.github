@@ -1,5 +1,1 @@
-<div>
-<img src="./stamp.svg" alt="STAMP — Security Testing &amp; Analysis by Mani and PingPlus" width="100%" align="left">
-<img src="./thread.svg" alt="" width="100%" align="left">
-<a href="https://github.com/stamp-red/MAPP"><img src="./mapp.svg" alt="MAPP — Mani + PingPlus. Open the project." width="100%" align="left"></a>
-</div>
+<div><a href="https://github.com/stamp-red/MAPP" title="Open MAPP"><div><picture><source media="(prefers-reduced-motion: reduce)" srcset="./stamp-still.webp"><img src="./stamp.webp" width="100%" align="top" alt="STAMP — A white moth flies between two reaching hands. Open MAPP, the research project by Mani and PingPlus."></picture></div></a></div>
