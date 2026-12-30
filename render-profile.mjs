@@ -27,8 +27,66 @@ const artwork = '0.225 0.754 0.077 0 -0.024'
 // The ribbon's logos have the opposite polarity, printed on white.
 const logos = '-0.225 -0.754 -0.077 1.03 0'
 
+// On pale pages the lettering and drifting feathers use black ink, but
+// the barn owl needs dark eyes and pale plumage. Its pose is fixed, so the
+// same outline follows the portrait in all three exports of the animation.
+function owlPortrait(width, height, content) {
+  const placement = {
+    1487: 'scale(1)',
+    1080: 'translate(-98.92 18.03) scale(.882 .88375)',
+    540: 'translate(-49.39 9.02) scale(.44085 .44183)'
+  }[width]
+  if (!placement) throw new Error('Unknown owl layout')
+  return `
+    <style>
+      #lettering { mask: url(#surround) }
+      @media (prefers-color-scheme: dark) {
+        #lettering { mask: none }
+        #portrait { display: none }
+      }
+    </style>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.1"/></filter>
+    <path id="owl" filter="url(#soft)" d="M276 478
+      Q285 443 310 394 L292 417 L303 383 L290 398
+      Q291 357 312 316 L297 328 L304 311 L290 326
+      Q309 284 349 245 L331 257 Q355 221 395 198
+      Q450 143 474 88 C490 45 527 32 581 48
+      C646 65 661 97 665 151 Q669 190 645 239
+      C630 298 643 341 600 406 L480 471 Z"/>
+    <linearGradient id="plumage" gradientUnits="userSpaceOnUse" x1="427" y1="243" x2="469" y2="428">
+      <stop stop-color="white"/>
+      <stop offset=".32" stop-color="white" stop-opacity=".88"/>
+      <stop offset=".7" stop-color="white" stop-opacity=".32"/>
+      <stop offset=".88" stop-color="white" stop-opacity=".07"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="surround" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+      <rect width="100%" height="100%" fill="white"/>
+      <use xlink:href="#owl" transform="${placement}" fill="black" stroke="black" stroke-width="8"/>
+    </mask>
+    <mask id="plumes" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+      <use xlink:href="#owl" transform="${placement}" fill="url(#plumage)"/>
+    </mask>
+    <filter id="shading" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.213 -.715 -.072 1 0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .11 .22 .34 .46 .57 .69 .82 1"/>
+      </feComponentTransfer>
+    </filter>
+    <g id="scene">
+    ${content}
+    </g>`
+}
+
 function render(name, width, height, content, alpha = artwork) {
   const ribbon = alpha === logos
+  const owl = name === 'stamp' || name.startsWith('stamp-')
+  const layers = owl ? `
+  <use id="lettering" xlink:href="#scene" filter="url(#print)"/>
+  <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>` : `
+  <g filter="url(#print)"${ribbon ? ' mask="url(#fade)"' : ''}>
+    ${content}
+  </g>`
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <style>
@@ -53,11 +111,8 @@ function render(name, width, height, content, alpha = artwork) {
     </linearGradient>
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
       <rect width="${width}" height="${height}" fill="url(#edges)"/>
-    </mask>` : ''}
-  </defs>
-  <g filter="url(#print)"${ribbon ? ' mask="url(#fade)"' : ''}>
-    ${content}
-  </g>
+    </mask>` : ''}${owl ? owlPortrait(width, height, content) : ''}
+  </defs>${layers}
 </svg>
 `
   writeFileSync(new URL(name + '.svg', output), svg)
