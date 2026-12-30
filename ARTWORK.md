@@ -16,7 +16,7 @@ The profile draws the lettering and artwork in black on light pages and white on
 
 After updating the original artwork in `profile/hub/`, run `node render-profile.mjs` to rebuild `profile/hub/ink/`. Each SVG contains the original animation or still and follows the page’s color scheme. The ribbon uses the same logo sequence for animation and reduced motion.
 
-The [owl banner](./profile/hub/ink/stamp-loop.svg) combines two movements. The SVG lifts the folded wing at the shoulder and fans the long feathers at the wrist. The original WebP supplies the drifting feathers and dust. To check the wing, watch the pale stripe below the owl’s cheek and the lower wingtip as they rise and settle. The face and lettering should stay still.
+The [owl banner](./profile/hub/ink/stamp-wing-loop.svg) combines two movements. The SVG lifts the folded wing at the shoulder and fans the long feathers at the wrist. The original WebP supplies the drifting feathers and dust. To check the wing, watch the pale stripe below the owl’s cheek and the lower wingtip as they rise and settle. The face and lettering should stay still.
 
 ## Sources
 
