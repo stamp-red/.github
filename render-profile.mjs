@@ -27,16 +27,27 @@ const artwork = '0.225 0.754 0.077 0 -0.024'
 // The ribbon's logos have the opposite polarity, printed on white.
 const logos = '-0.225 -0.754 -0.077 1.03 0'
 
-// On pale pages the lettering and drifting feathers use black ink, but
-// the barn owl needs dark eyes and pale plumage. Its pose is fixed, so the
-// same outline follows the portrait in all three exports of the animation.
+// The phone layouts crop and scale the same portrait. Keep the outlines
+// and the shoulder and wrist joints in the original desktop coordinates.
+function owlLayout(width) {
+  const [x, y, sx, sy] = {
+    1487: [0, 0, 1, 1],
+    1080: [-98.92, 18.03, .882, .88375],
+    540: [-49.39, 9.02, .44085, .44183]
+  }[width] || []
+  if (!sx) throw new Error('Unknown owl layout')
+  const pivot = (u, v) => `${(x + sx * u).toFixed(2)} ${(y + sy * v).toFixed(2)}`
+  return {
+    placement: sx === 1 ? 'scale(1)' : `translate(${x} ${y}) scale(${sx} ${sy})`,
+    shoulder: pivot(447, 210),
+    wrist: pivot(378, 311),
+    bottom: y + sy * 478
+  }
+}
+
+// Keep the barn owl's dark eyes and pale plumage on light pages.
 function owlPortrait(width, height, content) {
-  const placement = {
-    1487: 'scale(1)',
-    1080: 'translate(-98.92 18.03) scale(.882 .88375)',
-    540: 'translate(-49.39 9.02) scale(.44085 .44183)'
-  }[width]
-  if (!placement) throw new Error('Unknown owl layout')
+  const { placement } = owlLayout(width)
   return `
     <style>
       #lettering { mask: url(#surround) }
@@ -78,7 +89,59 @@ function owlPortrait(width, height, content) {
     </g>`
 }
 
-// The original loop adds feathers and dust to the still. On light pages
+// Rotate the folded wing at the shoulder. The long primary feathers move
+// with it and fan slightly at the wrist, trailing the shoulder on each lift.
+function owlWing(width, height, layers) {
+  const { placement, shoulder, wrist, bottom } = owlLayout(width)
+  function rotate(pivot, times, angles) {
+    const values = angles.map(angle => `${angle} ${pivot}`).join(';')
+    const easing = angles.slice(1).map(() => '.42 0 .58 1').join(';')
+    return `<animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite"
+        calcMode="spline" keyTimes="${times}" keySplines="${easing}" values="${values}"/>`
+  }
+  // Temporarily store ink coverage in opaque gray so overlapping feather
+  // layers replace the resting wing without doubling the ink. Convert the
+  // result back to transparent ink before adding the airborne feathers.
+  return `
+  <defs>
+    <filter id="inkDensity" color-interpolation-filters="sRGB">
+      <feColorMatrix values="0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 0 0 0 1"/>
+    </filter>
+    <filter id="transparent" color-interpolation-filters="sRGB">
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"/>
+    </filter>
+    <filter id="blend"><feGaussianBlur stdDeviation="7"/></filter>
+    <mask id="wing">
+      <path transform="${placement}" fill="white" filter="url(#blend)" d="M140 112 H350
+        Q379 195 447 203 C493 236 520 293 476 368 L405 535 H140 Z"/>
+    </mask>
+    <mask id="primaries">
+      <path transform="${placement}" fill="white" filter="url(#blend)" d="M140 310
+        Q296 355 378 311 Q422 286 439 312 L404 535 H140 Z"/>
+    </mask>
+    <g id="perched">${layers}
+    </g>
+    <clipPath id="aboveRule"><rect width="${width}" height="${bottom}"/></clipPath>
+    <g id="wingTexture" filter="url(#inkDensity)">
+      <use xlink:href="#perched" clip-path="url(#aboveRule)"/>
+    </g>
+  </defs>
+  <g filter="url(#transparent)">
+    <use xlink:href="#perched" filter="url(#inkDensity)"/>
+    <g clip-path="url(#aboveRule)">
+      <g>
+        ${rotate(shoulder, '0;.13;.29;.39;.54;.68;.79;.86;1', [0, 8, 1, 3, 0, 7, 3, 5, 0])}
+        <use xlink:href="#wingTexture" mask="url(#wing)"/>
+        <g>
+          ${rotate(wrist, '0;.16;.32;.42;.56;.71;.81;.89;1', [0, 4, -.6, 1.5, 0, 3, .5, 2.5, 0])}
+          <use xlink:href="#wingTexture" mask="url(#primaries)"/>
+        </g>
+      </g>
+    </g>
+  </g>`
+}
+
+// The original loop adds feathers and dust to the still. In both themes
 // isolate that difference before applying ink, so the portrait's mask and
 // reversed shading never cut through a feather as it leaves the shoulder.
 function owlFeathers(width, height, film) {
@@ -88,8 +151,7 @@ function owlFeathers(width, height, film) {
   return `
   <style>
     @media (prefers-color-scheme: dark) {
-      #lettering, #rest { display: none }
-      #flight { filter: url(#print) }
+      #banner { filter: invert(1) }
     }
   </style>
   <filter id="feathers" filterUnits="userSpaceOnUse" x="0" y="0"
@@ -142,11 +204,14 @@ function render(name, width, height, content, alpha = artwork) {
   }[name]
   const portrait = still ? image(readFileSync(new URL(still, hub)), width, height) : content
   if (name === 'sun-loop' || name === 'sun-loop-phone') content = eclipse(width, height, content)
-  const layers = owl ? `
+  let layers = owl ? `
   <use id="lettering" xlink:href="#scene" filter="url(#print)"/>
-  <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>${still ? owlFeathers(width, height, content) : ''}` : `
+  <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>` : `
   <g filter="url(#print)"${ribbon ? ' mask="url(#fade)"' : ''}>
     ${content}
+  </g>`
+  if (still) layers = `
+  <g id="banner">${owlWing(width, height, layers)}${owlFeathers(width, height, content)}
   </g>`
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">

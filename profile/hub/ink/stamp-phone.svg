@@ -34,10 +34,10 @@
     </linearGradient>
     <mask id="surround" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="792">
       <rect width="100%" height="100%" fill="white"/>
-      <use xlink:href="#owl" transform="translate(-98.92 18.03) scale(.882 .88375)" fill="black" stroke="black" stroke-width="8"/>
+      <use xlink:href="#owl" transform="translate(-98.92 18.03) scale(0.882 0.88375)" fill="black" stroke="black" stroke-width="8"/>
     </mask>
     <mask id="plumes" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="792">
-      <use xlink:href="#owl" transform="translate(-98.92 18.03) scale(.882 .88375)" fill="url(#plumage)"/>
+      <use xlink:href="#owl" transform="translate(-98.92 18.03) scale(0.882 0.88375)" fill="url(#plumage)"/>
     </mask>
     <filter id="shading" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.213 -.715 -.072 1 0"/>
