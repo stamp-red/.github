@@ -241,7 +241,9 @@ function render(name, width, height, content, alpha = artwork) {
   </defs>${layers}
 </svg>
 `
-  writeFileSync(new URL(name + '.svg', output), svg)
+  // Give the articulated owl its own URLs, distinct from the cached feather-only loops.
+  const asset = still ? name.replace('stamp-', 'stamp-wing-') : name
+  writeFileSync(new URL(asset + '.svg', output), svg)
 }
 
 function image(webp, width, height) {
