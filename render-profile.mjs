@@ -78,9 +78,37 @@ function owlPortrait(width, height, content) {
     </g>`
 }
 
+// The moths move in the film, but the eclipse stays centered. On light
+// pages, drift its core over the same eight seconds as the film. Blend the
+// rim into the corona before converting the composite to transparent ink.
+function eclipse(width, height, content) {
+  const rx = width / 144
+  const ry = rx * 0.625
+  return `<style>
+      @media (prefers-color-scheme: dark), (prefers-reduced-motion: reduce) {
+        #moon { display: none }
+      }
+    </style>
+    <radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="${width / 2}" cy="${height / 2}" r="${width / 9}">
+      <stop offset=".69" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="core" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+      <rect width="100%" height="100%" fill="url(#corona)"/>
+    </mask>
+    <g id="film">
+    ${content}
+    </g>
+    <g id="moon">
+      <animateMotion dur="8s" repeatCount="indefinite" path="M -${rx} 0 A ${rx} ${ry} 0 1 1 ${rx} 0 A ${rx} ${ry} 0 1 1 -${rx} 0 Z"/>
+      <use xlink:href="#film" mask="url(#core)"/>
+    </g>`
+}
+
 function render(name, width, height, content, alpha = artwork) {
   const ribbon = alpha === logos
   const owl = name === 'stamp' || name.startsWith('stamp-')
+  if (name === 'sun-loop' || name === 'sun-loop-phone') content = eclipse(width, height, content)
   const layers = owl ? `
   <use id="lettering" xlink:href="#scene" filter="url(#print)"/>
   <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>` : `
