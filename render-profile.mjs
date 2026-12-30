@@ -78,6 +78,33 @@ function owlPortrait(width, height, content) {
     </g>`
 }
 
+// The original loop adds feathers and dust to the still. On light pages
+// isolate that difference before applying ink, so the portrait's mask and
+// reversed shading never cut through a feather as it leaves the shoulder.
+function owlFeathers(width, height, film) {
+  // Limit the blend to the moving portion. The compact layout uses a
+  // half-size phone still, so resampling can leave specks around the type.
+  const [right, bottom] = width === 1487 ? [410, height] : [width / 4, height * .54]
+  return `
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #lettering, #rest { display: none }
+      #flight { filter: url(#print) }
+    }
+  </style>
+  <filter id="feathers" filterUnits="userSpaceOnUse" x="0" y="0"
+          width="${right}" height="${bottom}" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .213 .715 .072 0 0"/>
+    <feComponentTransfer>
+      <feFuncA type="gamma" exponent=".72"/>
+    </feComponentTransfer>
+  </filter>
+  <g id="flight" filter="url(#feathers)" style="isolation: isolate">
+    ${film}
+    <use id="rest" xlink:href="#scene" style="mix-blend-mode: difference"/>
+  </g>`
+}
+
 // The moths move in the film, but the eclipse stays centered. On light
 // pages, drift its core over the same eight seconds as the film. Blend the
 // rim into the corona before converting the composite to transparent ink.
@@ -108,10 +135,16 @@ function eclipse(width, height, content) {
 function render(name, width, height, content, alpha = artwork) {
   const ribbon = alpha === logos
   const owl = name === 'stamp' || name.startsWith('stamp-')
+  const still = {
+    'stamp-loop': 'stamp.webp',
+    'stamp-loop-phone': 'stamp-phone.webp',
+    'stamp-compact-phone': 'stamp-phone.webp'
+  }[name]
+  const portrait = still ? image(readFileSync(new URL(still, hub)), width, height) : content
   if (name === 'sun-loop' || name === 'sun-loop-phone') content = eclipse(width, height, content)
   const layers = owl ? `
   <use id="lettering" xlink:href="#scene" filter="url(#print)"/>
-  <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>` : `
+  <use id="portrait" xlink:href="#scene" filter="url(#shading)" mask="url(#plumes)"/>${still ? owlFeathers(width, height, content) : ''}` : `
   <g filter="url(#print)"${ribbon ? ' mask="url(#fade)"' : ''}>
     ${content}
   </g>`
@@ -139,19 +172,22 @@ function render(name, width, height, content, alpha = artwork) {
     </linearGradient>
     <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
       <rect width="${width}" height="${height}" fill="url(#edges)"/>
-    </mask>` : ''}${owl ? owlPortrait(width, height, content) : ''}
+    </mask>` : ''}${owl ? owlPortrait(width, height, portrait) : ''}
   </defs>${layers}
 </svg>
 `
   writeFileSync(new URL(name + '.svg', output), svg)
 }
 
+function image(webp, width, height) {
+  return `<image width="${width}" height="${height}" xlink:href="data:image/webp;base64,${webp.toString('base64')}"/>`
+}
+
 for (const file of readdirSync(hub)) {
   if (!file.endsWith('.webp') || file.startsWith('ribbon')) continue
   const webp = readFileSync(new URL(file, hub))
   const [width, height] = dimensions(webp)
-  render(file.slice(0, -5), width, height,
-    `<image width="${width}" height="${height}" xlink:href="data:image/webp;base64,${webp.toString('base64')}"/>`)
+  render(file.slice(0, -5), width, height, image(webp, width, height))
 }
 
 // Keep the original scrolling artwork and timing. For reduced motion,
