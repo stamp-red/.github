@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="264" height="168" viewBox="0 0 264 168">
+  <style>
+    #ink { flood-color: black }
+    @media (prefers-color-scheme: dark) { #ink { flood-color: white } }
+  </style>
+  <defs>
+    <filter id="print" filterUnits="userSpaceOnUse" x="0" y="0" width="264" height="168" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.225 0.754 0.077 0 -0.024" result="coverage"/>
+      <feFlood id="ink"/>
+      <feComposite in2="coverage" operator="in" result="base"/>
+    </filter>
+  </defs>
+  <g filter="url(#print)">
+    <image width="264" height="168" xlink:href="data:image/webp;base64,UklGRugBAABXRUJQVlA4TNsBAAAvB8EpAPegqG0bqL+aP+MdIAZBSJBCm8y/2rQNmDE9d0TFifRkcof+g4+ayzlAkCTJaSSDH/zIwOiu//9Psc1i48IS0X9IkiQ5ijxuyKaBFdU/OH0ZOvx3+O/w3+G/3xaMJSNiY4WOyKymOusGUrOCuZjdB3KzzJcaqfXaBqUeRqpHXI2VrgFYxYgELFcMtNQHXgMCVBTQDZSA+HqAdPfahjvVg9SOASv7nvISp0o1cvdQtRFWo3qeqlONZyOqhZAK1cxVq7prEUqcStXU1WorrFo1WIHeXUIDpI4AePAfxMBU72Q2LZCwVaRAQ/fa/Qo01NlZQg6U/CWzbkD0nSVTLUQuC+lUS5HLohKRRnUgVK1EwnHxYDmBl3wtF7PuQOhthrspEC/qDgR0R4GCIdVASoz1jakxS4NgWXFAqibrrQtY513x7glcljTSFH5/x/4wKoYzIS/XIOjM1n8Tp4DVmoVbVOFd5Pv//gtY/wP5dAOibwBb//+uV63cmdCnl0zy9Zj2/12rzcb/339XumuB7zxwPSbPPb49bG4+3LtD2kr1cwat8BLv+bC3uefD+3ZeMNrN+7zA29znJt8Mdu98eTSygeq7FkrMZN7z5S9Dh/8O/x3+O/z3r4UTAA=="/>
+  </g>
+</svg>

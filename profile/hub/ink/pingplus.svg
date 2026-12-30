@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="744" height="167" viewBox="0 0 744 167">
+  <style>
+    #ink { flood-color: black }
+    @media (prefers-color-scheme: dark) { #ink { flood-color: white } }
+  </style>
+  <defs>
+    <filter id="print" filterUnits="userSpaceOnUse" x="0" y="0" width="744" height="167" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.225 0.754 0.077 0 -0.024" result="coverage"/>
+      <feFlood id="ink"/>
+      <feComposite in2="coverage" operator="in" result="base"/>
+    </filter>
+  </defs>
+  <g filter="url(#print)">
+    <image width="744" height="167" xlink:href="data:image/webp;base64,UklGRrIDAABXRUJQVlA4TKUDAAAv54IpAIUE2rZNu9n5jWrbtm3btm3btm3btm3btts42WPk3/s+XnmLG9F/SI4kKZIs1DA3X+Z9AJT5tP+0/7T/tP+0/7T/tP+0/7T/tP9+VB7SaC+Pzqvu+s2Uvyd5C2pxkfeR8wAgfsneT3g5syh134xml0faqxxhKNlZSoh7n69TW0X8SP/UJpejq2l6BtHGRqgjg8kuckMl8qxVJpLlTC5HC9P0sum4muLqTRYGgPkf1lrMLJeZv6yfyRNqCh6TI7+F8m9Grs+8qqzcJCd/C+WSb+HYlZ3HFZWPZK1vofwbkcuLW9wyq6pTOfKU5Vsol3wDhytUlfgP+CQRgAvyT5e8SO5DpPFrT/vsLCGxdLzhffNWZyQYM+34AHvLBUblryE9LYxnFbvPpSeXPk/MfSekEw5FJXTL5zyZUkgIt0n6KBB5B/el2JYXiHs3oILA/QCnhEGSc8cWWHD3jb3lxqfop0QIOV0U7/ms2EDoxh8Z2fFDPbl/Mnh3Xh+fVU6OaS9/ttOdB7dFA4CBvCAYyyeuAIoxIBOylbav3Bb0l6CUaNF1MaMRIzt8KCij7YhpIetA/xpCQGX6C15yFgDAmxOdVd5NVlj0+pQoZIADCnhxnSuUG19P+a0jsvUxOVhwn2ucVm7T/YBcYsfVMPYfPlwXAurNG8hiiT9/GiN4wBFmmUqv2ZXLRQPg4KGQmPXWgR7cY5UuyDuZWaLdJ8mgS9UdPBQgHGRHIM3Vd8VhlnTxVgb78oR9HTpUoHgnS607cOPVmFRwvhKih56IXX1ATDQNqmCX4r5cbnQgBfcqO10nOr28nayZ6H1F+TdwdtnD9R0XuRiHNE2n7Ixa6HQ1ZaskiySXjsCeTZrgAlW1EeR4O7ThHVEXvpM+kZF09mlkcU55a94VRfcPCG+VZwuZ2Mo/iyCTf02otCWpfYe8WzupLdG20qtqGgDR9zCosvAbCLPJARGDxXxEYQH7moZ2rHwFfYuJCfM41gJUXJ+Z7Ooa7MnlwgAK352v5v7PwAtj7yksI7wobDguUNhmIORwynuaz/HyHgDg2m7HvoOrJkZNIZYfz5DuyKsLL/Y0sUBpLt29k8XdAYRG+XN8HAbqekfeRTX4nswaNlDXQnMnDFaaoxX26cUFI83ZUGGrGTTNVf6R6fsdUNmr8+FCqxRAxCqL73Vxh9JepMZTDp3cN6lhJijzaf9p/2n/af9p/2n/af9p/2n/af9p/2n/af9p//0nFAAA"/>
+  </g>
+</svg>
