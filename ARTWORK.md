@@ -10,6 +10,12 @@ The [square MAPP avatar](https://github.com/stamp-red/MAPP/blob/main/.github/art
 
 The same moth appears in three different kinds of light in the original films. It lights the hands on the [team page](./README.md), falls into shadow against the eclipse in MAPP, then rises through the dust of an open book in the research collection.
 
+## Profile colors
+
+The profile draws the lettering and artwork in black on light pages and white on dark pages. The background stays transparent. The exposure ribbon keeps its red accents.
+
+After updating the original artwork in `profile/hub/`, run `node render-profile.mjs` to rebuild `profile/hub/ink/`. Each SVG contains the original animation or still and follows the page’s color scheme. The ribbon uses the same logo sequence for animation and reduced motion.
+
 ## Sources
 
 - The hands come from a [public domain reproduction of Michelangelo’s *Creation of Adam*](https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_%28cropped%29.jpg). The gestures were isolated, repositioned and lit independently.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="594" height="216" viewBox="0 0 594 216">
+  <style>
+    #ink { flood-color: black }
+    @media (prefers-color-scheme: dark) { #ink { flood-color: white } }
+  </style>
+  <defs>
+    <filter id="print" filterUnits="userSpaceOnUse" x="0" y="0" width="594" height="216" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.225 0.754 0.077 0 -0.024" result="coverage"/>
+      <feFlood id="ink"/>
+      <feComposite in2="coverage" operator="in" result="base"/>
+    </filter>
+  </defs>
+  <g filter="url(#print)">
+    <image width="594" height="216" xlink:href="data:image/webp;base64,UklGRoIBAABXRUJQVlA4THYBAAAvUcI1AEdAJgyZ0oLPxIIpDqNzZNK2obnot8x/pIUe7oCdgwPkSJIkRdzwRIVJo1XgzQtDDPYq1Nh7W+6lq6Y6x4wbKqL/jtw2ciT6usE1eWb3Bb3TKeG/8F/4L/wX/gv/3csQHdOL7jLU3YZWpUl1E2d/y3Y/I23qAyPrmL51l5HuNrIqzaqbOPtb3vcz0qa+gNtJEaBfAl5FZYGBX8Kggq9/qcGzmpE19UFhbK7s7fY/swqe/p6SrKlvDgCvMmFKeJYlXXFeMGYkTN0cjJf4Ljm4Td7zhorbxMrVwlbWAF2Cyo+fyAIq/aOh11vlzGbGp/3W6eZC+US01RwQ+evqJTUaqLzK5CB7z9m33drbJHkfqdEzm1yMHPab8aSfiP60EvnrjndqoH/AGAXqzpIz/3b73Z2Kqa+FDvDPZEk/Ef2psRMjE87PbZyfyQ78D6+c2yJOf84v1Jcnx+rvRnYmnP6UvxudTgn/hf/Cf+G/8F/4L67SAw=="/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="744" height="167" viewBox="0 0 744 167">
+  <style>
+    #ink { flood-color: black }
+    @media (prefers-color-scheme: dark) { #ink { flood-color: white } }
+  </style>
+  <defs>
+    <filter id="print" filterUnits="userSpaceOnUse" x="0" y="0" width="744" height="167" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.225 0.754 0.077 0 -0.024" result="coverage"/>
+      <feFlood id="ink"/>
+      <feComposite in2="coverage" operator="in" result="base"/>
+    </filter>
+  </defs>
+  <g filter="url(#print)">
+    <image width="744" height="167" xlink:href="data:image/webp;base64,UklGRmoEAABXRUJQVlA4TF0EAAAv54IpAAUFaNsMSdK3ttkzZ9u2bdu2bdu2baxt27aN8cwX0Z35V+efNRGXp4zovyQ3khxJYiDnHBYzq8UD8Lf5RP9F/0X/Rf9F/0X/Rf9F/0X/Rf/95TaKJDk1yWc0pnrHpL95JckpCOtp8fsc8nhZg27k+I0ANds/uGv6YlLanLRpy+6copwXgHPPB6v5rezSW8lvNb99rmb59mmLSWlz8qZ3copyXp7urWLCPBM0bn/zMxY1Ff26EfmNot1InpS2mJQ2J296Daco5+XpvkQDA8fh5I2SjT/OKH+X//GqH2umLSalzeKmNu0899lzLTkoaNzxFmZwgOSpQzLkt9U7Jv3NgnTNfms5Pnw8yqotBd2QU71jUtict9S9LntzYOjYuJIv2o55xFC9Y9LXXC3sV8Q/6uwePh/QhfNsX2xsqN4x6WvOX9pebYSQi8iTTU1/hazg+R7d5s1+qIWliGQPtHz5x6ElnY8R/jxoiueYjUjyZVw3eeqQE1xTBx4DtHvjj37rRlzso1naVKB7WpUXRGov5w+mmy6S7Tf8UgAnLVx6grVkq07ssU2HA4ENp1ecYn79/sYp3mMKR/HlGz4o6MEZzqllx7boew7QqA/v9dbc9DeR7mk1XhjBeyxpaehQWza46EMA2Lds9cbWlnezd4e2APAoR5mb3Mwp/mPe5Uc/Ax240D213zu7AsBZXF/fVzNuFumeVuGFkj3IW3J2+ACy9axCbsbwecstLD8HOaezXPgJtv+Y17j4WKDl/Ue6p1Y8iZzNyN19NeMakeZp3RxSxJ9qI5hgDIcYX+l7JOjETw3f82dBaX3D4WQrm8cYwVIALqklQuoB5k9gyKMUm13ontbllfCnWggo95A7ADW7w/5ylKb+7jt8zm6CZbAV2DzGCHoC0EndxHa8YrML3dO6vpCSKeGrwJn3J9vi2cv3aYRP2UOwVLCRzWOMoGOWUqrtFL1mJ7qndXxBBb9xcU38nEmy+ZeTtwXgzlNMHhJSFeg1O9E9rdsLLGeSp2V+RoIt55XvBhU+YvIjperQa3YinNafo0v5tfSwDbuHkJqL+dN95yX5jF1h+Drnewd+YyT5pbpQa3bj+7RA7RX8rIa8yJU7BY07TXiFpf1qJ1nIb01Dc6Y48BsjyS/VhVqzG8+nNe71Sg0E1Lz3m2kn0vrCLLQN5Tjzr2D1Y19ghvGdNFdYP1ew3cBp/mPeYucsndTNzD8qzfLRnLTp9ZyufNrgm4IHKvmE+VU0mHuZP9G4hZxgrHLIMr7dDHXP+yWzuvjAc77MateNVacb35W/Tz7SIqvtnyw6cwfPMZuM5azNslRS76+bVfdO8tNCH83ypm2/YelRyqcNwv9ngGtyLhmGrKdpD4DCR17uO3TB5y1xziR22BgoojFP2/v+jpU0ZlefMRvRnPkAlFK/pDFTfDQLm9oL3KN82r/NJ/ov+i/6L/ov+i/6L/ov+i/6L/ov+i/6L/ov+i/6L1IEAA=="/>
+  </g>
+</svg>
