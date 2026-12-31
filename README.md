@@ -1,4 +1,4 @@
-<p align="center"><a href="https://github.com/stamp-red"><img src="./profile/brand/stamp-hero.svg" width="100%" alt="STAMP — Open tools. Reproducible security research."></a></p>
+<p dir="ltr"><a href="https://github.com/stamp-red"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./profile/brand/continuous/00-00.gif"><img src="./profile/brand/continuous/00-00.png" width="100%" align="top" alt="STAMP — Open tools and reproducible security research."></picture></a></p>
 
 # Who we are
 
