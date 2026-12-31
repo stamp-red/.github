@@ -1,6 +1,4 @@
-<p>
-<a href="https://github.com/stamp-red" title="Return to STAMP"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./profile/stamp-still.webp"><img src="./profile/stamp.webp" width="100%" align="top" alt="STAMP — A pale moth flies between two reaching hands. Return to the organization."></picture></a>
-</p>
+<p align="center"><a href="https://github.com/stamp-red"><img src="./profile/brand/stamp-hero.svg" width="100%" alt="STAMP — Open tools. Reproducible security research."></a></p>
 
 # Who we are
 
